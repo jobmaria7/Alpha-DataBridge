@@ -17,5 +17,23 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/alpha-databridge
+
+keycloak:
+  admin:
+    server-url: http://localhost:8081
+    realm: master
+    username: admin
+    password: admin
+    client-id: admin-cli
+
 server:
   port: 8080
+
+logging:
+  level:
+    org.springframework.security: INFO
